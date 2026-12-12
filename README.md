@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/roxylabs/baileys/main/Media/banner.png" alt="@roxylabss/baileys" width="760" />
+  <img src="https://raw.githubusercontent.com/jetavie404/baileys/main/Media/banner.png" alt="@jetavie404/baileys" width="760" />
 </p>
 
-<h1 align="center">@roxylabss/baileys</h1>
+<h1 align="center">@jetavie404/baileys</h1>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/@roxylabss/baileys"><img src="https://img.shields.io/npm/v/@roxylabss/baileys?color=e11d48&label=npm" alt="npm version" /></a>
+  <a href="https://www.npmjs.com/package/@jetavie404/baileys"><img src="https://img.shields.io/npm/v/@jetavie404/baileys?color=e11d48&label=npm" alt="npm version" /></a>
   <img src="https://img.shields.io/badge/node-%3E%3D20-16a34a" alt="Node.js >= 20" />
   <img src="https://img.shields.io/badge/module-ESM-f59e0b" alt="ESM" />
   <img src="https://img.shields.io/badge/license-MIT-3b82f6" alt="License MIT" />
@@ -173,7 +173,7 @@ WhatsApp provides a multi-device API that allows Baileys to be authenticated as 
 > You can customize browser name if you connect with **QR-CODE**, with `Browser` constant, we have some browsers config, **see [here](https://baileys.whiskeysockets.io/types/BrowsersMap.html)**
 
 ```ts
-import makeWASocket from '@roxylabss/baileys'
+import makeWASocket from '@jetavie404/baileys'
 
 const sock = makeWASocket({
     // can provide additional config here
@@ -193,7 +193,7 @@ If the connection is successful, you will see a QR code printed on your terminal
 The phone number can't have `+` or `()` or `-`, only numbers, you must provide country code
 
 ```ts
-import makeWASocket from '@roxylabss/baileys'
+import makeWASocket from '@jetavie404/baileys'
 
 const sock = makeWASocket({
     // can provide additional config here
@@ -266,7 +266,7 @@ You obviously don't want to keep scanning the QR code every time you want to con
 
 So, you can load the credentials to log back in:
 ```ts
-import makeWASocket, { useMultiFileAuthState } from '@roxylabss/baileys'
+import makeWASocket, { useMultiFileAuthState } from '@jetavie404/baileys'
 
 const { state, saveCreds } = await useMultiFileAuthState('auth_info_baileys')
 
@@ -309,7 +309,7 @@ sock.ev.on('messages.upsert', ({ messages }) => {
 > For reliable serialization of the authentication state, especially when storing as JSON, always use the BufferJSON utility.
 
 ```ts
-import makeWASocket, { DisconnectReason, useMultiFileAuthState } from '@roxylabss/baileys'
+import makeWASocket, { DisconnectReason, useMultiFileAuthState } from '@jetavie404/baileys'
 import { Boom } from '@hapi/boom'
 
 async function connectToWhatsApp () {
@@ -350,7 +350,7 @@ connectToWhatsApp()
 
 ### For example if you use useSingleFileAuthState and useMongoFileAuthState
 ```ts
-import makeWASocket, { useSingleFileAuthState, useMongoFileAuthState } from '@roxylabss/baileys'
+import makeWASocket, { useSingleFileAuthState, useMongoFileAuthState } from '@jetavie404/baileys'
 
 // Single Auth
 const { state, saveState } = await useSingleFileAuthState('./auth_info_baileys.json') 
@@ -374,7 +374,7 @@ const connectAuth = async() => {
         }
     })
   await client.connect()
-  const collection = client.db("@roxylabss").collection("sessions")
+  const collection = client.db("@jetavie404").collection("sessions")
   return collection
 }
 
@@ -431,7 +431,7 @@ sock.ev.on('messages.update', event => {
 It can be used as follows:
 
 ```ts
-import makeWASocket, { makeInMemoryStore } from '@roxylabss/baileys'
+import makeWASocket, { makeInMemoryStore } from '@jetavie404/baileys'
 // the store maintains the data of the WA connection in memory
 // can be written out to a file & read from it
 const store = makeInMemoryStore({ })
@@ -495,13 +495,13 @@ const resized = await sock.resize(buffer, 320, 320)
 > **Base URL:** `https://api.apocalypse.web.id`
 > **Docs:** `https://api.apocalypse.web.id/docs`
 
-`apocalypse` adalah global HTTP client yang otomatis tersedia setelah `require('@roxylabss/baileys')`. Tidak perlu import apapun lagi.
+`apocalypse` adalah global HTTP client yang otomatis tersedia setelah `require('@jetavie404/baileys')`. Tidak perlu import apapun lagi.
 
 ### Cara Pakai Tanpa API Key
 
 ```js
 // Cukup require baileys seperti biasa, apocalypse langsung ada
-const { makeWASocket, useMultiFileAuthState } = require('@roxylabss/baileys')
+const { makeWASocket, useMultiFileAuthState } = require('@jetavie404/baileys')
 
 // Di handler / file manapun — langsung pakai:
 const res = await apocalypse.get('/search/spotify?q=swim')
@@ -519,7 +519,7 @@ const res = await apocalypse.post('/ai/chatgpt', { text: 'halo' })
 
 ### Cara Pakai Dengan API Key
 
-`createApocalypse` tersedia **global** tanpa import, otomatis setelah `require('@roxylabss/baileys')`.
+`createApocalypse` tersedia **global** tanpa import, otomatis setelah `require('@jetavie404/baileys')`.
 
 **Cara 1 — API key langsung di kode:**
 ```js
@@ -559,7 +559,7 @@ const api = createApocalypse({
 ```
 
 > [!NOTE]
-> `createApocalypse` dan `apocalypse` keduanya tersedia global — tidak perlu tulis `import` atau `require` apapun selain `require('@roxylabss/baileys')` yang sudah ada di bot.js.
+> `createApocalypse` dan `apocalypse` keduanya tersedia global — tidak perlu tulis `import` atau `require` apapun selain `require('@jetavie404/baileys')` yang sudah ada di bot.js.
 
 ### Contoh Penggunaan Apocalypse
 
@@ -684,7 +684,7 @@ await apocalypse.get('/premium/endpoint', { q: 'test' })
 Gunakan helper `makeNewsletterUtils(conn)` yang menggabungkan semua fungsi kirim ke channel:
 
 ```js
-const { makeNewsletterUtils } = require('@roxylabss/baileys')
+const { makeNewsletterUtils } = require('@jetavie404/baileys')
 const nl = makeNewsletterUtils(conn)
 
 const JID = '120363xxxxxxxxx@newsletter'
@@ -723,7 +723,7 @@ await conn.sendMessage(JID, { video: { url: 'https://...' }, ptv: true })
 ### Button di Channel
 
 > [!IMPORTANT]
-> Fitur ini **hanya ada di roxylabs-baileys 1.1.5-apoc**. Fork lain tidak support button di newsletter.
+> Fitur ini **hanya ada di jetavie404-baileys 1.1.5-apoc**. Fork lain tidak support button di newsletter.
 
 ```js
 const nl = makeNewsletterUtils(conn)
@@ -833,7 +833,7 @@ await conn.sendMessage(JID, { delete: { remoteJid: JID, fromMe: true, id: messag
 Berguna untuk mengubah `@lid` format (format baru WA) menjadi JID `@s.whatsapp.net` yang bisa dipakai mengirim pesan.
 
 ```js
-const { resolveJid, resolveJids } = require('@roxylabss/baileys')
+const { resolveJid, resolveJids } = require('@jetavie404/baileys')
 
 // Resolve dari sender pesan (otomatis ambil dari m.sender / m.quoted / m.mentionedJid)
 const jid = await resolveJid(conn, m)
@@ -866,7 +866,7 @@ let handler = async (m, { conn }) => {
 
 ## 🌐 Mini App HTML & Rich Message
 
-RoxyLabs Baileys mendukung pengiriman **Rich Message** dan pesan interaktif untuk membuat pengalaman chat lebih informatif dan menarik. Dukungan ini menggunakan struktur pesan WhatsApp yang tersedia di library; bukan berarti HTML bebas dapat dijalankan langsung di dalam chat WhatsApp.
+Jetavie404 Baileys mendukung pengiriman **Rich Message** dan pesan interaktif untuk membuat pengalaman chat lebih informatif dan menarik. Dukungan ini menggunakan struktur pesan WhatsApp yang tersedia di library; bukan berarti HTML bebas dapat dijalankan langsung di dalam chat WhatsApp.
 
 ### Mini App HTML
 
@@ -897,7 +897,7 @@ Contoh pesan interaktif sederhana:
 ```ts
 await sock.sendMessage(jid, {
     text: 'Pilih salah satu menu:',
-    footer: 'Powered by RoxyLabs',
+    footer: 'Powered by Jetavie404',
     buttons: [
         {
             buttonId: 'open_menu',
@@ -1251,7 +1251,7 @@ await sock.sendMessage(
     {
         stickerPack: {
             name: 'Hiii', 
-            publisher: 'By roxylabs', 
+            publisher: 'By jetavie404', 
             description: 'Hello', 
             cover: Buffer, // Image buffer
             stickers: [{
@@ -1644,7 +1644,7 @@ await sock.sendMessage(
                     flow_message_version: '3', 
                     flow_token: '1:1307913409923914:293680f87029f5a13d1ec5e35e718af3',
                     flow_id: '1307913409923914',
-                    flow_cta: 'roxylabs >', 
+                    flow_cta: 'jetavie404 >', 
                     flow_action: 'navigate', 
                     flow_action_payload: {
                     	screen: 'QUESTION_ONE',
@@ -1805,8 +1805,8 @@ await sock.sendMessage(
                 payment_settings: [{ 
                    type: "pix_static_code", 
                    pix_static_code:  { 
-                      merchant_name: 'roxylabs', 
-                      key: 'example@roxylabss.com', 
+                      merchant_name: 'jetavie404', 
+                      key: 'example@jetavie404.com', 
                       key_type: 'EMAIL' // PHONE || EMAIL || CPF || EVP 
                    } 
                }] 
@@ -1849,7 +1849,7 @@ await sock.sendMessage(
                     order_type: 'PAYMENT_REQUEST', 
                     items: [{
                         retailer_id: 'your_retailer_id', 
-                        name: 'roxylabs', 
+                        name: 'jetavie404', 
                         amount: {
                             value: '999999999', 
                             offset: '100'
@@ -1857,7 +1857,7 @@ await sock.sendMessage(
                         quantity: '1', 
                     }]
                 }, 
-                additional_note: 'roxylabs', 
+                additional_note: 'jetavie404', 
                 native_payment_methods: [], 
                 share_payment_status: false
             }) 
@@ -2117,7 +2117,7 @@ await sock.sendMessage(
     { 
         album: [{
         	image: {
-        		url: 'https://example.com/roxylabs.jpg'
+        		url: 'https://example.com/jetavie404.jpg'
         	}, 
         	caption: 'Hay'
         }, {
@@ -2125,7 +2125,7 @@ await sock.sendMessage(
         	caption: 'Hay'
         }, {
         	video: {
-        		url: 'https://example.com/roxylabs.mp4'
+        		url: 'https://example.com/jetavie404.mp4'
         	}, 
         	caption: 'Hay'
         }, {
@@ -2198,7 +2198,7 @@ await sock.sendMessage(jid, {
 If you want to save the media you received
 ```ts
 import { createWriteStream } from 'fs'
-import { downloadMediaMessage, getContentType } from '@roxylabss/baileys'
+import { downloadMediaMessage, getContentType } from '@jetavie404/baileys'
 
 sock.ev.on('messages.upsert', async ({ [m] }) => {
     if (!m.message) return // if there is no text or media message
