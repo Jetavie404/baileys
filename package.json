@@ -1,5 +1,5 @@
 {
-  "name": "@roxylabs/baileys",
+  "name": "@jetavie404/baileys",
   "type": "module",
   "version": "2.0.12",
   "description": "A WebSockets library for interacting with WhatsApp Web",
@@ -11,10 +11,10 @@
     "chat",
     "api"
   ],
-  "homepage": "https://github.com/roxylabs/baileys",
+  "homepage": "https://github.com/Jetavie404/baileys",
   "repository": {
     "type": "git",
-    "url": "https://github.com/roxylabs/baileys.git"
+    "url": "https://github.com/Jetavie404/baileys.git"
   },
   "license": "MIT",
   "author": "Kyamzz",
