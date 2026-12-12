@@ -11,152 +11,51 @@
   <img src="https://img.shields.io/badge/license-MIT-3b82f6" alt="License MIT" />
 </p>
 
+
+## Overview
+
+**@jetavie404/baileys** is a WhatsApp Web multi-device WebSocket library and a customized Baileys fork maintained by **Kyamzz / Jetavie404**. It lets Node.js applications connect a WhatsApp account, receive events, manage chats and groups, and send text, media, and interactive message payloads.
+
+### Feature overview
+
+| Area | Included capabilities |
+|---|---|
+| Connection & authentication | QR login, pairing code, multi-device credentials, session persistence, reconnect handling, and optional full-history synchronization. |
+| Events & storage | Typed event listeners, message and connection updates, poll vote processing, an in-memory store, and hooks for implementing a persistent store. |
+| Messaging | Text, quotes, mentions, forwarding, contacts, locations, reactions, polls, events, calls, product/order/payment payloads, stickers, and phone-number sharing/request messages. |
+| Interactive messages | Reply buttons, lists, product lists, cards/carousels, interactive native-flow buttons, PIX/PAY payload examples, and link previews. |
+| Media | Images, videos, GIFs, audio/voice notes, PTV video notes, albums, view-once payloads, thumbnails, media downloads, and media re-upload. |
+| Newsletter / Channels | Send text and media, interactive buttons and lists, CTA URL buttons, edit/delete messages, and reactions through `makeNewsletterUtils`. |
+| Groups | Create groups, manage participants and roles, update metadata/settings, invite links, join requests, ephemeral settings, and group metadata lookup. |
+| Chats & account | Archive, mute, read/unread, delete, pin and star chats/messages; update profile information and profile pictures; query status, presence, business profiles, and profile pictures. |
+| Privacy & broadcast | Block/unblock contacts, read and update privacy settings, send broadcast/status updates, and query broadcast-list details. |
+| Helpers & extensions | JID/LID resolution, image resizing, content/device helpers, cacheable signal-key storage, custom WebSocket callbacks, and debug logging. |
+| Apocalypse API integration | Optional HTTP client helpers for GET/POST requests, API-key configuration, category shortcuts, and consistent response objects. |
+
+The sections below contain usage examples and configuration details for these capabilities. WhatsApp may change its private Web protocol at any time; availability and rendering of individual message types depend on the connected WhatsApp client and server-side support.
+
+## Installation
+
+Requires **Node.js 20 or newer**.
+
+```bash
+npm install @jetavie404/baileys
+```
+
+Import the socket factory and helpers from the package:
+
+```ts
+import makeWASocket, { useMultiFileAuthState } from '@jetavie404/baileys'
+```
+
+> Keep authentication credentials private. Never commit session files, API keys, or other secrets to a public repository.
+
 ---
 
 # Index
 
-- [Connecting Account](#connecting-account)
-    - [Connect with QR-CODE](#starting-socket-with-qr-code)
-    - [Connect with Pairing Code](#starting-socket-with-pairing-code)
-    - [Receive Full History](#receive-full-history)
-- [Important Notes About Socket Config](#important-notes-about-socket-config)
-    - [Caching Group Metadata (Recommended)](#caching-group-metadata-recommended)
-    - [Improve Retry System & Decrypt Poll Votes](#improve-retry-system--decrypt-poll-votes)
-    - [Receive Notifications in Whatsapp App](#receive-notifications-in-whatsapp-app)
 
-- [Save Auth Info](#saving--restoring-sessions)
-- [Handling Events](#handling-events)
-    - [Example to Start](#example-to-start)
-    - [Decrypt Poll Votes](#decrypt-poll-votes)
-    - [Summary of Events on First Connection](#summary-of-events-on-first-connection)
-- [Implementing a Data Store](#implementing-a-data-store)
-- [Whatsapp IDs Explain](#whatsapp-ids-explain)
-- [Utility Functions](#utility-functions)
-- [Apocalypse API](#apocalypse-api)
-    - [Cara Pakai Tanpa API Key](#cara-pakai-tanpa-api-key)
-    - [Cara Pakai Dengan API Key](#cara-pakai-dengan-api-key)
-    - [Contoh Penggunaan](#contoh-penggunaan-apocalypse)
-- [Newsletter / Channel](#newsletter--channel)
-    - [Kirim Media ke Channel](#kirim-media-ke-channel)
-    - [Button di Channel](#button-di-channel)
-    - [Edit & Hapus Pesan Channel](#edit--hapus-pesan-channel)
-- [Resolve JID (LID → Phone)](#resolve-jid)
-- [Sending Messages](#sending-messages)
-    - [Non-Media Messages](#non-media-messages)
-        - [Text Message](#text-message)
-        - [Quote Message](#quote-message-works-with-all-types)
-        - [Mention User](#mention-user-works-with-most-types)
-        - [Forward Messages](#forward-messages)
-        - [Location Message](#location-message)
-        - [Live Location Message](#live-location-message)
-        - [Contact Message](#contact-message)
-        - [Reaction Message](#reaction-message)
-        - [Pin Message](#pin-message)
-        - [Keep Message](#keep-message)
-        - [Poll Message](#poll-message)
-        - [Poll Result Message](#poll-result-message)
-        - [Call Message](#call-message)
-        - [Event Message](#event-message)
-        - [Order Message](#order-message)
-        - [Product Message](#product-message)
-        - [Payment Message](#payment-message)
-        - [Payment Invite Message](#payment-invite-message)
-        - [Admin Invite Message](#admin-invite-message)
-        - [Group Invite Message](#group-invite-message)
-        - [Sticker Pack Message](#sticker-pack-message)
-        - [Share Phone Number Message](#share-phone-number-message)
-        - [Request Phone Number Message](#request-phone-number-message)
-        - [Buttons Reply Message](#buttons-reply-message)
-        - [Buttons Message](#buttons-message)
-        - [Buttons List Message](#buttons-list-message)
-        - [Buttons Product List Message](#buttons-product-list-message)
-        - [Buttons Cards Message](#buttons-cards-message)
-        - [Buttons Template Message](#buttons-template-message)
-        - [Buttons Interactive Message](#buttons-interactive-message)
-        - [Buttons Interactive Message PIX](#buttons-interactive-message-pix)
-        - [Buttons Interactive Message PAY](#buttons-interactive-message-pay)
-        - [Status Mentions Message](#status-mentions-message)
-        - [Shop Message](#shop-message)
-        - [Collection Message](#collection-message)
-    - [AI Icon Feature](#ai-icon-feature)
-    - [Sending with Link Preview](#sending-messages-with-link-previews)
-    - [Media Messages](#media-messages)
-        - [Gif Message](#gif-message)
-        - [Video Message](#video-message)
-        - [Audio Message](#audio-message)
-        - [Image Message](#image-message)
-        - [Album Message](#album-message)
-        - [Ptv Video Message](#ptv-video-message)
-        - [ViewOnce Message](#view-once-message)
-- [Modify Messages](#modify-messages)
-    - [Delete Messages (for everyone)](#deleting-messages-for-everyone)
-    - [Edit Messages](#editing-messages)
-- [Manipulating Media Messages](#manipulating-media-messages)
-    - [Thumbnail in Media Messages](#thumbnail-in-media-messages)
-    - [Downloading Media Messages](#downloading-media-messages)
-    - [Re-upload Media Message to Whatsapp](#re-upload-media-message-to-whatsapp)
-- [Reject Call](#reject-call)
-- [Send States in Chat](#send-states-in-chat)
-    - [Reading Messages](#reading-messages)
-    - [Update Presence](#update-presence)
-- [Modifying Chats](#modifying-chats)
-    - [Archive a Chat](#archive-a-chat)
-    - [Mute/Unmute a Chat](#muteunmute-a-chat)
-    - [Mark a Chat Read/Unread](#mark-a-chat-readunread)
-    - [Delete a Message for Me](#delete-a-message-for-me)
-    - [Delete a Chat](#delete-a-chat)
-    - [Star/Unstar a Message](#starunstar-a-message)
-    - [Disappearing Messages](#disappearing-messages)
-    - [Clear Messages](#clear-messages)
-- [User Querys](#user-querys)
-    - [Check If ID Exists in Whatsapp](#check-if-id-exists-in-whatsapp)
-    - [Query Chat History (groups too)](#query-chat-history-groups-too)
-    - [Fetch Status](#fetch-status)
-    - [Fetch Profile Picture (groups too)](#fetch-profile-picture-groups-too)
-    - [Fetch Bussines Profile (such as description or category)](#fetch-bussines-profile-such-as-description-or-category)
-    - [Fetch Someone's Presence (if they're typing or online)](#fetch-someones-presence-if-theyre-typing-or-online)
-- [Change Profile](#change-profile)
-    - [Change Profile Status](#change-profile-status)
-    - [Change Profile Name](#change-profile-name)
-    - [Change Display Picture (groups too)](#change-display-picture-groups-too)
-    - [Remove display picture (groups too)](#remove-display-picture-groups-too)
-- [Groups](#groups)
-    - [Create a Group](#create-a-group)
-    - [Add/Remove or Demote/Promote](#addremove-or-demotepromote)
-    - [Change Subject (name)](#change-subject-name)
-    - [Change Description](#change-description)
-    - [Change Settings](#change-settings)
-    - [Leave a Group](#leave-a-group)
-    - [Get Invite Code](#get-invite-code)
-    - [Revoke Invite Code](#revoke-invite-code)
-    - [Join Using Invitation Code](#join-using-invitation-code)
-    - [Get Group Info by Invite Code](#get-group-info-by-invite-code)
-    - [Query Metadata (participants, name, description...)](#query-metadata-participants-name-description)
-    - [Join using groupInviteMessage](#join-using-groupinvitemessage)
-    - [Get Request Join List](#get-request-join-list)
-    - [Approve/Reject Request Join](#approvereject-request-join)
-    - [Get All Participating Groups Metadata](#get-all-participating-groups-metadata)
-    - [Toggle Ephemeral](#toggle-ephemeral)
-    - [Change Add Mode](#change-add-mode)
-- [Privacy](#privacy)
-    - [Block/Unblock User](#blockunblock-user)
-    - [Get Privacy Settings](#get-privacy-settings)
-    - [Get BlockList](#get-blocklist)
-    - [Update LastSeen Privacy](#update-lastseen-privacy)
-    - [Update Online Privacy](#update-online-privacy)
-    - [Update Profile Picture Privacy](#update-profile-picture-privacy)
-    - [Update Status Privacy](#update-status-privacy)
-    - [Update Read Receipts Privacy](#update-read-receipts-privacy)
-    - [Update Groups Add Privacy](#update-groups-add-privacy)
-    - [Update Default Disappearing Mode](#update-default-disappearing-mode)
-- [Broadcast Lists & Stories](#broadcast-lists--stories)
-    - [Send Broadcast & Stories](#send-broadcast--stories)
-    - [Query a Broadcast List's Recipients & Name](#query-a-broadcast-lists-recipients--name)
-- [Writing Custom Functionality](#writing-custom-functionality)
-    - [Enabling Debug Level in Baileys Logs](#enabling-debug-level-in-baileys-logs)
-    - [How Whatsapp Communicate With Us](#how-whatsapp-communicate-with-us)
-    - [Register a Callback for Websocket Events](#register-a-callback-for-websocket-events)
-
+---
 ## Connecting Account
 
 WhatsApp provides a multi-device API that allows Baileys to be authenticated as a second WhatsApp client by scanning a **QR code** or **Pairing Code** with WhatsApp on your phone.
