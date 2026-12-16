@@ -2533,6 +2533,20 @@ await sock.updateProfilePicture(jid, { url: './new-profile-picture.jpeg' })
 await sock.removeProfilePicture(jid)
 ```
 
+## Member Label & Admin Badge
+
+KeiraBail supports the optional WhatsApp `MemberLabel.showAdminBadge` flag. The third argument is optional, so existing calls remain compatible.
+
+```ts
+// Set a member label and enable the admin badge flag
+await sock.updateMemberLabel(groupJid, "Admin", true)
+
+// Update the label without changing the badge flag
+await sock.updateMemberLabel(groupJid, "Moderator")
+```
+
+The badge is controlled by WhatsApp's protocol/client support. Sending the flag does not guarantee that every WhatsApp version will display it.
+
 ## Groups
 
 - To change group properties you need to be admin
