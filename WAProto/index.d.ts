@@ -5419,13 +5419,14 @@ export namespace proto {
         }
 
         namespace MusicMessage {
+
             interface ILyrics {
                 lines?: (proto.Message.MusicMessage.Lyrics.ILine[]|null);
             }
 
             class Lyrics implements ILyrics {
                 constructor(p?: proto.Message.MusicMessage.ILyrics);
-                public lines?: (proto.Message.MusicMessage.Lyrics.ILine[]|null);
+                public lines: proto.Message.MusicMessage.Lyrics.ILine[];
                 public static create(properties?: proto.Message.MusicMessage.ILyrics): proto.Message.MusicMessage.Lyrics;
                 public static encode(m: proto.Message.MusicMessage.ILyrics, w?: $protobuf.Writer): $protobuf.Writer;
                 public static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.Message.MusicMessage.Lyrics;
@@ -5436,6 +5437,7 @@ export namespace proto {
             }
 
             namespace Lyrics {
+
                 interface ILine {
                     startTimeInMs?: (number|Long|null);
                     endTimeInMs?: (number|Long|null);
@@ -5447,9 +5449,6 @@ export namespace proto {
                     public startTimeInMs?: (number|Long|null);
                     public endTimeInMs?: (number|Long|null);
                     public text?: (string|null);
-                    public _startTimeInMs?: "startTimeInMs";
-                    public _endTimeInMs?: "endTimeInMs";
-                    public _text?: "text";
                     public static create(properties?: proto.Message.MusicMessage.Lyrics.ILine): proto.Message.MusicMessage.Lyrics.Line;
                     public static encode(m: proto.Message.MusicMessage.Lyrics.ILine, w?: $protobuf.Writer): $protobuf.Writer;
                     public static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.Message.MusicMessage.Lyrics.Line;
