@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/jetavie404/baileys/main/Media/banner.png" alt="@jetavie404/baileys" width="760" />
+  <img src="https://raw.githubusercontent.com/Jetavie404/why/main/Media/banner.png" alt="@keirabail/why" width="760" />
 </p>
 
-<h1 align="center">@jetavie404/baileys</h1>
+<h1 align="center">@keirabail/why</h1>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/@jetavie404/baileys"><img src="https://img.shields.io/npm/v/@jetavie404/baileys?color=e11d48&label=npm" alt="npm version" /></a>
+  <a href="https://www.npmjs.com/package/@keirabail/why"><img src="https://img.shields.io/npm/v/@keirabail/why?color=e11d48&label=npm" alt="npm version" /></a>
   <img src="https://img.shields.io/badge/node-%3E%3D20-16a34a" alt="Node.js >= 20" />
   <img src="https://img.shields.io/badge/module-ESM-f59e0b" alt="ESM" />
   <img src="https://img.shields.io/badge/license-MIT-3b82f6" alt="License MIT" />
@@ -14,7 +14,7 @@
 
 ## Overview
 
-**@jetavie404/baileys** is a WhatsApp Web multi-device WebSocket library and a customized Baileys fork maintained by **Kyamzz / Jetavie404**. It lets Node.js applications connect a WhatsApp account, receive events, manage chats and groups, and send text, media, and interactive message payloads.
+**@keirabail/why** is a WhatsApp Web multi-device WebSocket library and a customized Baileys fork maintained by **Kyamzz / Jetavie404**. It lets Node.js applications connect a WhatsApp account, receive events, manage chats and groups, and send text, media, and interactive message payloads.
 
 ### Feature overview
 
@@ -39,13 +39,13 @@ The sections below contain usage examples and configuration details for these ca
 Requires **Node.js 20 or newer**.
 
 ```bash
-npm install @jetavie404/baileys
+npm install @keirabail/why
 ```
 
 Import the socket factory and helpers from the package:
 
 ```ts
-import makeWASocket, { useMultiFileAuthState } from '@jetavie404/baileys'
+import makeWASocket, { useMultiFileAuthState } from '@keirabail/why'
 ```
 
 > Keep authentication credentials private. Never commit session files, API keys, or other secrets to a public repository.
@@ -209,7 +209,7 @@ import makeWASocket, { useMultiFileAuthState } from '@jetavie404/baileys'
   - [Send Broadcast & Stories](#send-broadcast-stories)
   - [Query a Broadcast List's Recipients & Name](#query-a-broadcast-lists-recipients-name)
 - [Writing Custom Functionality](#writing-custom-functionality)
-  - [Enabling Debug Level in Baileys Logs](#enabling-debug-level-in-baileys-logs)
+  - [Enabling Debug Level in Baileys Logs](#enabling-debug-level-in-KeiraBail-logs)
   - [How Whatsapp Communicate With Us](#how-whatsapp-communicate-with-us)
   - [Register a Callback for Websocket Events](#register-a-callback-for-websocket-events)
 - [License](#license)
@@ -223,15 +223,15 @@ WhatsApp provides a multi-device API that allows Baileys to be authenticated as 
 > **[Here](#example-to-start) is a simple example of event handling**
 
 > [!TIP]
-> **You can see all supported socket configs [here](https://baileys.whiskeysockets.io/types/SocketConfig.html) (Recommended)**
+> **You can see all supported socket configs [here](https://KeiraBail.whiskeysockets.io/types/SocketConfig.html) (Recommended)**
 
 ### Starting socket with **QR-CODE**
 
 > [!TIP]
-> You can customize browser name if you connect with **QR-CODE**, with `Browser` constant, we have some browsers config, **see [here](https://baileys.whiskeysockets.io/types/BrowsersMap.html)**
+> You can customize browser name if you connect with **QR-CODE**, with `Browser` constant, we have some browsers config, **see [here](https://KeiraBail.whiskeysockets.io/types/BrowsersMap.html)**
 
 ```ts
-import makeWASocket from '@jetavie404/baileys'
+import makeWASocket from '@keirabail/why'
 
 const sock = makeWASocket({
     // can provide additional config here
@@ -251,7 +251,7 @@ If the connection is successful, you will see a QR code printed on your terminal
 The phone number can't have `+` or `()` or `-`, only numbers, you must provide country code
 
 ```ts
-import makeWASocket from '@jetavie404/baileys'
+import makeWASocket from '@keirabail/why'
 
 const sock = makeWASocket({
     // can provide additional config here
@@ -283,7 +283,7 @@ const sock = makeWASocket({
 ## Important Notes About Socket Config
 
 ### Caching Group Metadata (Recommended)
-- If you use baileys for groups, we recommend you to set `cachedGroupMetadata` in socket config, you need to implement a cache like this:
+- If you use KeiraBail for groups, we recommend you to set `cachedGroupMetadata` in socket config, you need to implement a cache like this:
 
     ```ts
     const groupCache = new NodeCache({stdTTL: 5 * 60, useClones: false})
@@ -324,9 +324,9 @@ You obviously don't want to keep scanning the QR code every time you want to con
 
 So, you can load the credentials to log back in:
 ```ts
-import makeWASocket, { useMultiFileAuthState } from '@jetavie404/baileys'
+import makeWASocket, { useMultiFileAuthState } from '@keirabail/why'
 
-const { state, saveCreds } = await useMultiFileAuthState('auth_info_baileys')
+const { state, saveCreds } = await useMultiFileAuthState('auth_info_KeiraBail')
 
 // will use the given state to connect
 // so if valid credentials are available -- it'll connect without QR
@@ -348,7 +348,7 @@ sock.ev.on('creds.update', saveCreds)
 They're all nicely typed up, so you shouldn't have any issues with an Intellisense editor like VS Code.
 
 > [!IMPORTANT]
-> **The events are [these](https://baileys.whiskeysockets.io/types/BaileysEventMap.html)**, it's important you see all events
+> **The events are [these](https://KeiraBail.whiskeysockets.io/types/BaileysEventMap.html)**, it's important you see all events
 
 You can listen to these events like this:
 ```ts
@@ -367,11 +367,11 @@ sock.ev.on('messages.upsert', ({ messages }) => {
 > For reliable serialization of the authentication state, especially when storing as JSON, always use the BufferJSON utility.
 
 ```ts
-import makeWASocket, { DisconnectReason, useMultiFileAuthState } from '@jetavie404/baileys'
+import makeWASocket, { DisconnectReason, useMultiFileAuthState } from '@keirabail/why'
 import { Boom } from '@hapi/boom'
 
 async function connectToWhatsApp () {
-    const { state, saveCreds } = await useMultiFileAuthState('auth_info_baileys')
+    const { state, saveCreds } = await useMultiFileAuthState('auth_info_KeiraBail')
     const sock = makeWASocket({
         // can provide additional config here
         auth: state,
@@ -408,10 +408,10 @@ connectToWhatsApp()
 
 ### For example if you use useSingleFileAuthState and useMongoFileAuthState
 ```ts
-import makeWASocket, { useSingleFileAuthState, useMongoFileAuthState } from '@jetavie404/baileys'
+import makeWASocket, { useSingleFileAuthState, useMongoFileAuthState } from '@keirabail/why'
 
 // Single Auth
-const { state, saveState } = await useSingleFileAuthState('./auth_info_baileys.json') 
+const { state, saveState } = await useSingleFileAuthState('./auth_info_KeiraBail.json') 
 const sock = makeWASocket({
         auth: state,
         printQRInTerminal: true
@@ -489,15 +489,15 @@ sock.ev.on('messages.update', event => {
 It can be used as follows:
 
 ```ts
-import makeWASocket, { makeInMemoryStore } from '@jetavie404/baileys'
+import makeWASocket, { makeInMemoryStore } from '@keirabail/why'
 // the store maintains the data of the WA connection in memory
 // can be written out to a file & read from it
 const store = makeInMemoryStore({ })
 // can be read from a file
-store.readFromFile('./baileys_store.json')
+store.readFromFile('./KeiraBail_store.json')
 // saves the state to a file every 10s
 setInterval(() => {
-    store.writeToFile('./baileys_store.json')
+    store.writeToFile('./KeiraBail_store.json')
 }, 10_000)
 
 const sock = makeWASocket({ })
@@ -553,13 +553,13 @@ const resized = await sock.resize(buffer, 320, 320)
 > **Base URL:** `https://api.apocalypse.web.id`
 > **Docs:** `https://api.apocalypse.web.id/docs`
 
-`apocalypse` adalah global HTTP client yang otomatis tersedia setelah `require('@jetavie404/baileys')`. Tidak perlu import apapun lagi.
+`apocalypse` adalah global HTTP client yang otomatis tersedia setelah `require('@keirabail/why')`. Tidak perlu import apapun lagi.
 
 ### Cara Pakai Tanpa API Key
 
 ```js
-// Cukup require baileys seperti biasa, apocalypse langsung ada
-const { makeWASocket, useMultiFileAuthState } = require('@jetavie404/baileys')
+// Cukup require KeiraBail seperti biasa, apocalypse langsung ada
+const { makeWASocket, useMultiFileAuthState } = require('@keirabail/why')
 
 // Di handler / file manapun — langsung pakai:
 const res = await apocalypse.get('/search/spotify?q=swim')
@@ -577,7 +577,7 @@ const res = await apocalypse.post('/ai/chatgpt', { text: 'halo' })
 
 ### Cara Pakai Dengan API Key
 
-`createApocalypse` tersedia **global** tanpa import, otomatis setelah `require('@jetavie404/baileys')`.
+`createApocalypse` tersedia **global** tanpa import, otomatis setelah `require('@keirabail/why')`.
 
 **Cara 1 — API key langsung di kode:**
 ```js
@@ -617,7 +617,7 @@ const api = createApocalypse({
 ```
 
 > [!NOTE]
-> `createApocalypse` dan `apocalypse` keduanya tersedia global — tidak perlu tulis `import` atau `require` apapun selain `require('@jetavie404/baileys')` yang sudah ada di bot.js.
+> `createApocalypse` dan `apocalypse` keduanya tersedia global — tidak perlu tulis `import` atau `require` apapun selain `require('@keirabail/why')` yang sudah ada di bot.js.
 
 ### Contoh Penggunaan Apocalypse
 
@@ -742,7 +742,7 @@ await apocalypse.get('/premium/endpoint', { q: 'test' })
 Gunakan helper `makeNewsletterUtils(conn)` yang menggabungkan semua fungsi kirim ke channel:
 
 ```js
-const { makeNewsletterUtils } = require('@jetavie404/baileys')
+const { makeNewsletterUtils } = require('@keirabail/why')
 const nl = makeNewsletterUtils(conn)
 
 const JID = '120363xxxxxxxxx@newsletter'
@@ -781,7 +781,7 @@ await conn.sendMessage(JID, { video: { url: 'https://...' }, ptv: true })
 ### Button di Channel
 
 > [!IMPORTANT]
-> Fitur ini **hanya ada di jetavie404-baileys 1.1.5-apoc**. Fork lain tidak support button di newsletter.
+> Fitur ini **hanya ada di jetavie404-KeiraBail 1.1.5-apoc**. Fork lain tidak support button di newsletter.
 
 ```js
 const nl = makeNewsletterUtils(conn)
@@ -891,7 +891,7 @@ await conn.sendMessage(JID, { delete: { remoteJid: JID, fromMe: true, id: messag
 Berguna untuk mengubah `@lid` format (format baru WA) menjadi JID `@s.whatsapp.net` yang bisa dipakai mengirim pesan.
 
 ```js
-const { resolveJid, resolveJids } = require('@jetavie404/baileys')
+const { resolveJid, resolveJids } = require('@keirabail/why')
 
 // Resolve dari sender pesan (otomatis ambil dari m.sender / m.quoted / m.mentionedJid)
 const jid = await resolveJid(conn, m)
@@ -974,8 +974,8 @@ await sock.sendMessage(jid, {
 ## Sending Messages
 
 - Send all types of messages with a single function
-    - **[Here](https://baileys.whiskeysockets.io/types/AnyMessageContent.html) you can see all message contents supported, like text message**
-    - **[Here](https://baileys.whiskeysockets.io/types/MiscMessageGenerationOptions.html) you can see all options supported, like quote message**
+    - **[Here](https://KeiraBail.whiskeysockets.io/types/AnyMessageContent.html) you can see all message contents supported, like text message**
+    - **[Here](https://KeiraBail.whiskeysockets.io/types/MiscMessageGenerationOptions.html) you can see all options supported, like quote message**
 
     ```ts
     const jid: string
@@ -1010,7 +1010,7 @@ await sock.sendMessage(
 ```
 
 #### Forward Messages
-- You need to have message object, can be retrieved from [store](#implementing-a-data-store) or use a [message](https://baileys.whiskeysockets.io/types/WAMessage.html) object
+- You need to have message object, can be retrieved from [store](#implementing-a-data-store) or use a [message](https://KeiraBail.whiskeysockets.io/types/WAMessage.html) object
 ```ts
 const msg = getMessageFromStore() // implement this on your end
 await sock.sendMessage(jid, { forward: msg }) // WA forward the message!
@@ -1062,7 +1062,7 @@ await sock.sendMessage(
 ```
 
 #### Reaction Message
-- You need to pass the key of message, you can retrieve from [store](#implementing-a-data-store) or use a [key](https://baileys.whiskeysockets.io/types/WAMessageKey.html) object
+- You need to pass the key of message, you can retrieve from [store](#implementing-a-data-store) or use a [key](https://KeiraBail.whiskeysockets.io/types/WAMessageKey.html) object
 ```ts
 await sock.sendMessage(
     jid,
@@ -1076,7 +1076,7 @@ await sock.sendMessage(
 ```
 
 #### Pin Message
-- You need to pass the key of message, you can retrieve from [store](#implementing-a-data-store) or use a [key](https://baileys.whiskeysockets.io/types/WAMessageKey.html) object
+- You need to pass the key of message, you can retrieve from [store](#implementing-a-data-store) or use a [key](https://KeiraBail.whiskeysockets.io/types/WAMessageKey.html) object
 
 - Time can be:
 
@@ -2087,7 +2087,7 @@ await sock.relayMessage(
 await sock.sendMessage(
     jid,
     {
-        text: 'Hi, this was sent using https://github.com/whiskeysockets/baileys'
+        text: 'Hi, this was sent using https://github.com/whiskeysockets/KeiraBail'
     }
 )
 ```
@@ -2097,7 +2097,7 @@ await sock.sendMessage(
 Sending media (video, stickers, images) is easier & more efficient than ever.
 
 > [!NOTE]
-> In media messages, you can pass `{ stream: Stream }` or `{ url: Url }` or `Buffer` directly, you can see more [here](https://baileys.whiskeysockets.io/types/WAMediaUpload.html)
+> In media messages, you can pass `{ stream: Stream }` or `{ url: Url }` or `Buffer` directly, you can see more [here](https://KeiraBail.whiskeysockets.io/types/WAMediaUpload.html)
 
 - When specifying a media url, Baileys never loads the entire buffer into memory; it even encrypts the media as a readable stream.
 
@@ -2256,7 +2256,7 @@ await sock.sendMessage(jid, {
 If you want to save the media you received
 ```ts
 import { createWriteStream } from 'fs'
-import { downloadMediaMessage, getContentType } from '@jetavie404/baileys'
+import { downloadMediaMessage, getContentType } from '@keirabail/why'
 
 sock.ev.on('messages.upsert', async ({ [m] }) => {
     if (!m.message) return // if there is no text or media message
@@ -2271,7 +2271,7 @@ sock.ev.on('messages.upsert', async ({ [m] }) => {
             { },
             {
                 logger,
-                // pass this so that baileys can request a reupload of media
+                // pass this so that KeiraBail can request a reupload of media
                 // that has been deleted
                 reuploadRequest: sock.updateMediaMessage
             }
@@ -2301,7 +2301,7 @@ await sock.rejectCall(callId, callFrom)
 ## Send States in Chat
 
 ### Reading Messages
-- A set of message [keys](https://baileys.whiskeysockets.io/types/WAMessageKey.html) must be explicitly marked read now.
+- A set of message [keys](https://KeiraBail.whiskeysockets.io/types/WAMessageKey.html) must be explicitly marked read now.
 - You cannot mark an entire 'chat' read as it were with Baileys Web.
 This means you have to keep track of unread messages.
 
@@ -2316,7 +2316,7 @@ On a `WAMessage`, the `messageID` can be accessed using ```messageID = message.k
 
 ### Update Presence
 
-- ``` presence ``` can be one of [these](https://baileys.whiskeysockets.io/types/WAPresence.html)
+- ``` presence ``` can be one of [these](https://KeiraBail.whiskeysockets.io/types/WAPresence.html)
 - The presence expires after about 10 seconds.
 - This lets the person/group with `jid` know whether you're online, offline, typing etc.
 
@@ -2523,7 +2523,7 @@ await sock.updateProfileName('My name')
 - To change your display picture or a group's
 
 > [!NOTE]
-> Like media messages, you can pass `{ stream: Stream }` or `{ url: Url }` or `Buffer` directly, you can see more [here](https://baileys.whiskeysockets.io/types/WAMediaUpload.html)
+> Like media messages, you can pass `{ stream: Stream }` or `{ url: Url }` or `Buffer` directly, you can see more [here](https://KeiraBail.whiskeysockets.io/types/WAMediaUpload.html)
 
 ```ts
 await sock.updateProfilePicture(jid, { url: './new-profile-picture.jpeg' })
@@ -2735,8 +2735,8 @@ await sock.sendMessage(
     }
 )
 ```
-- Message body can be a `extendedTextMessage` or `imageMessage` or `videoMessage` or `voiceMessage`, see [here](https://baileys.whiskeysockets.io/types/AnyRegularMessageContent.html)
-- You can add `backgroundColor` and other options in the message options, see [here](https://baileys.whiskeysockets.io/types/MiscMessageGenerationOptions.html)
+- Message body can be a `extendedTextMessage` or `imageMessage` or `videoMessage` or `voiceMessage`, see [here](https://KeiraBail.whiskeysockets.io/types/AnyRegularMessageContent.html)
+- You can add `backgroundColor` and other options in the message options, see [here](https://KeiraBail.whiskeysockets.io/types/MiscMessageGenerationOptions.html)
 - `broadcast: true` enables broadcast mode
 - `statusJidList`: a list of people that you can get which you need to provide, which are the people who will get this status message.
 
