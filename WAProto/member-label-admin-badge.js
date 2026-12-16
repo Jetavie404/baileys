@@ -6,9 +6,10 @@ const MemberLabel = proto.MemberLabel;
 
 if (!MemberLabel.__keiraAdminBadgePatched) {
     const encode = MemberLabel.encode;
-    const decode = MemberLabel.decode;
     const fromObject = MemberLabel.fromObject;
     const toObject = MemberLabel.toObject;
+
+    MemberLabel.prototype.showAdminBadge = null;
 
     MemberLabel.encode = function encodeMemberLabel(message, writer) {
         const output = encode.call(this, message, writer);
@@ -18,20 +19,33 @@ if (!MemberLabel.__keiraAdminBadgePatched) {
         return output;
     };
 
+    // Decode the original Reader in place. This is important because MemberLabel
+    // is nested inside other protobuf messages and the parent Reader must advance.
     MemberLabel.decode = function decodeMemberLabel(reader, length, endGroup) {
-        const input = reader instanceof Reader
-            ? Reader.create(reader.buf.subarray(reader.pos, length === undefined ? reader.len : reader.pos + length))
-            : Reader.create(reader);
-        const output = decode.call(this, input, undefined, endGroup);
-        const fields = Reader.create(input.buf);
-        while (fields.pos < fields.len) {
-            const tag = fields.uint32();
-            if ((tag >>> 3) === 3 && (tag & 7) === 0) {
-                output.showAdminBadge = fields.bool();
-            } else {
-                fields.skipType(tag & 7);
+        const input = reader instanceof Reader ? reader : Reader.create(reader);
+        const end = length === undefined ? input.len : input.pos + length;
+        const output = new MemberLabel();
+
+        while (input.pos < end) {
+            const tag = input.uint32();
+            if (tag === endGroup) break;
+
+            switch (tag >>> 3) {
+                case 1:
+                    output.label = input.string();
+                    break;
+                case 2:
+                    output.labelTimestamp = input.int64();
+                    break;
+                case 3:
+                    output.showAdminBadge = input.bool();
+                    break;
+                default:
+                    input.skipType(tag & 7);
+                    break;
             }
         }
+
         return output;
     };
 
