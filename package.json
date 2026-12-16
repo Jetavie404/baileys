@@ -1,8 +1,8 @@
 {
-  "name": "@jetavie404/baileys",
+  "name": "@keirabail/why",
   "type": "module",
-  "version": "2.0.12",
-  "description": "A WebSockets library for interacting with WhatsApp Web",
+  "version": "1.0.0",
+  "description": "KeiraBail - a WebSockets library for interacting with WhatsApp Web",
   "keywords": [
     "whatsapp",
     "automation",
@@ -11,10 +11,10 @@
     "chat",
     "api"
   ],
-  "homepage": "https://github.com/Jetavie404/baileys",
+  "homepage": "https://github.com/Jetavie404/why",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Jetavie404/baileys.git"
+    "url": "https://github.com/Jetavie404/why.git"
   },
   "license": "MIT",
   "author": "Kyamzz",
