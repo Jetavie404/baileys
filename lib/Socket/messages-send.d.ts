@@ -31,7 +31,7 @@ export declare const makeMessagesSocket: (config: SocketConfig) => {
         jid: string;
     })[]>;
     messageRetryManager: MessageRetryManager | null;
-    updateMemberLabel: (jid: string, memberLabel: string) => Promise<string>;
+    updateMemberLabel: (jid: string, memberLabel: string, showAdminBadge?: boolean) => Promise<string>;
     updateMediaMessage: (message: WAMessage) => Promise<WAMessage>;
     sendMessage: (jid: string, content: AnyMessageContent, options?: MiscMessageGenerationOptions) => Promise<WAMessage | undefined>;
     newsletterCreate: (name: string, description?: string) => Promise<import("../Types/index.js").NewsletterMetadata>;
