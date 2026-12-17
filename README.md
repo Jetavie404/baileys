@@ -2856,3 +2856,49 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 Thus, the maintainers of the project can't be held liable for any potential misuse of this project.
+
+
+---
+
+## Member Labels & Admin Badge (v1.0.1)
+
+This fork includes support for updating a WhatsApp group's member label and requesting the built-in Admin Badge indicator through the `showAdminBadge` field.
+
+### Update a member label
+
+Use the socket method:
+
+```js
+await sock.updateMemberLabel(groupJid, 'Admin', true)
+```
+
+Arguments:
+
+| Argument | Type | Description |
+|---|---|---|
+| `groupJid` | `string` | The group JID where the label update is sent. |
+| `memberLabel` | `string` | Label text. The library limits it to 30 characters. |
+| `showAdminBadge` | `boolean` | Set to `true` to include the Admin Badge flag, or `false` to disable it. |
+
+Examples:
+
+```js
+// Set a label and request the built-in Admin Badge.
+await sock.updateMemberLabel(groupJid, 'Admin', true)
+
+// Set a normal label without the Admin Badge.
+await sock.updateMemberLabel(groupJid, 'Moderator', false)
+
+// Clear the label text.
+await sock.updateMemberLabel(groupJid, '', false)
+```
+
+The method sends a `GROUP_MEMBER_LABEL_CHANGE` protocol message containing a `MemberLabel` payload. The optional `showAdminBadge` boolean is encoded in WAProto as field 3.
+
+**Important:** This flag is not a command to promote a participant to WhatsApp group admin. It only includes the Admin Badge flag in the member-label update. Actual badge rendering is controlled by WhatsApp and may depend on the account's group role, client version, and server-side support. Test with a new message after applying the update; older messages may not be refreshed.
+
+### Version 1.0.1
+
+- Added protobuf encode/decode support for `MemberLabel.showAdminBadge`.
+- Updated the static protobuf generation script to run from the `WAProto` directory reliably.
+- Added support for the `showAdminBadge` argument in `sock.updateMemberLabel()`.
