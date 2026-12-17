@@ -1,7 +1,13 @@
-name: Publish to NPM
+name: Build tarball and publish to NPM
 
 on:
   workflow_dispatch:
+    inputs:
+      version:
+        description: "Versi semver yang akan dipublish (contoh: 1.0.1)"
+        required: true
+        default: "1.0.1"
+        type: string
 
 permissions:
   contents: read
@@ -20,16 +26,30 @@ jobs:
           registry-url: https://registry.npmjs.org
           package-manager-cache: false
 
-      - name: Update npm
-        run: npm install --global npm@latest
+      - name: Validate version and set package version
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+        run: |
+          node -e "if (!/^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?$/.test(process.env.RELEASE_VERSION || '')) { console.error('Invalid semver version'); process.exit(1); }"
+          npm version "$RELEASE_VERSION" --no-git-tag-version
 
-      - name: Install dependencies
-        run: npm install
+      - name: Build npm tarball
+        id: pack
+        run: |
+          npm pack --json > pack-result.json
+          TARBALL="$(node -e "const p=require('./pack-result.json'); process.stdout.write(p[0].filename)")"
+          echo "tarball=$TARBALL" >> "$GITHUB_OUTPUT"
+          echo "Created $TARBALL"
 
-      - name: Verify package contents
-        run: npm pack --dry-run
+      - name: Upload tarball artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: keirabail-why-npm-tarball
+          path: ${{ steps.pack.outputs.tarball }}
+          if-no-files-found: error
+          retention-days: 30
 
-      - name: Publish
-        run: npm publish --access public
+      - name: Publish tarball to NPM
+        run: npm publish "${{ steps.pack.outputs.tarball }}" --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
