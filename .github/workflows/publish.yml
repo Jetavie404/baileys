@@ -1,19 +1,27 @@
-name: Build tarball and publish to NPM
+name: Test package and publish to npm
 
 on:
   workflow_dispatch:
     inputs:
-      version:
-        description: "Versi semver yang akan dipublish (contoh: 1.0.1)"
+      mode:
+        description: "Pilih test untuk membuat tarball tanpa upload, atau publish untuk upload ke npm"
         required: true
-        default: "1.0.1"
+        default: "test"
+        type: choice
+        options:
+          - test
+          - publish
+      version:
+        description: "Versi semver (contoh: 0.0.1)"
+        required: true
+        default: "0.0.1"
         type: string
 
 permissions:
   contents: read
 
 jobs:
-  publish:
+  package:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -26,30 +34,68 @@ jobs:
           registry-url: https://registry.npmjs.org
           package-manager-cache: false
 
-      - name: Validate version and set package version
+      - name: Validate package and version
         env:
           RELEASE_VERSION: ${{ inputs.version }}
         run: |
-          node -e "if (!/^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?$/.test(process.env.RELEASE_VERSION || '')) { console.error('Invalid semver version'); process.exit(1); }"
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+          const version = process.env.RELEASE_VERSION || '';
+          if (!/^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?$/.test(version)) {
+            throw new Error('Invalid semver version: ' + version);
+          }
+          if (!pkg.name?.startsWith('@') || !pkg.name.includes('/')) {
+            throw new Error('Expected a scoped npm package name.');
+          }
+          console.log('Package:', pkg.name);
+          console.log('Release version:', version);
+          console.log('Node engine:', pkg.engines?.node ?? 'not specified');
+          NODE
           npm version "$RELEASE_VERSION" --no-git-tag-version
 
-      - name: Build npm tarball
+      - name: Check package entry points
+        run: |
+          test -f package.json
+          test -f lib/index.js
+          test -f lib/index.d.ts
+          node --check lib/index.js
+
+      - name: Create npm tarball
         id: pack
         run: |
           npm pack --json > pack-result.json
-          TARBALL="$(node -e "const p=require('./pack-result.json'); process.stdout.write(p[0].filename)")"
+          TARBALL="$(node -e "const p=require('./pack-result.json'); if (!p[0]?.filename) process.exit(1); process.stdout.write(p[0].filename)")"
           echo "tarball=$TARBALL" >> "$GITHUB_OUTPUT"
           echo "Created $TARBALL"
+          cat pack-result.json
 
-      - name: Upload tarball artifact
+      - name: Test npm publish without uploading
+        if: inputs.mode == 'test'
+        run: npm publish "${{ steps.pack.outputs.tarball }}" --access public --dry-run
+
+      - name: Upload package artifact
         uses: actions/upload-artifact@v4
         with:
-          name: keirabail-why-npm-tarball
-          path: ${{ steps.pack.outputs.tarball }}
+          name: npm-package-${{ inputs.version }}
+          path: |
+            ${{ steps.pack.outputs.tarball }}
+            pack-result.json
           if-no-files-found: error
           retention-days: 30
 
-      - name: Publish tarball to NPM
+      - name: Verify npm token is configured
+        if: inputs.mode == 'publish'
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -z "$NPM_TOKEN" ]; then
+            echo "::error::GitHub Actions secret NPM_TOKEN belum diatur."
+            exit 1
+          fi
+
+      - name: Publish to npm
+        if: inputs.mode == 'publish'
         run: npm publish "${{ steps.pack.outputs.tarball }}" --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
