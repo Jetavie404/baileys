@@ -34,6 +34,22 @@
 
 The sections below contain usage examples and configuration details for these capabilities. WhatsApp may change its private Web protocol at any time; availability and rendering of individual message types depend on the connected WhatsApp client and server-side support.
 
+## Audio Sticker (Sound Sticker)
+
+Send a WebP sticker with a separate OGG/Opus audio track. The library uploads both media files and wraps them in WhatsApp's audio-sticker message structure:
+
+```ts
+await sock.sendMessage(jid, {
+  audioSticker: {
+    sticker: stickerBuffer, // WebP sticker (static or animated)
+    audio: audioBuffer,     // OGG/Opus, mono
+    emoji: '🎵'             // optional
+  }
+})
+```
+
+The received sound sticker is unwrapped by `normalizeMessageContent`; its audio attachment is available as `stickerMessage.audioMessage`.
+
 ## Installation
 
 Requires **Node.js 20 or newer**.
