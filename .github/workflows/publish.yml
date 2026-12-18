@@ -34,11 +34,9 @@ jobs:
           registry-url: https://registry.npmjs.org
           package-manager-cache: false
 
-      # Package the already committed runtime build. Do not run prepack,
-      # protobuf generation, dependency installation, or TypeScript build.
       - name: Validate committed package files and version
         env:
-          RELEASE_VERSION: ${{ inputs.version }}
+          RELEASE_VERSION: \${{ inputs.version }}
         run: |
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
@@ -47,7 +45,7 @@ jobs:
           const inputVersion = (process.env.RELEASE_VERSION || '').trim();
           const version = inputVersion.replace(/^v/i, '');
 
-          if (!/^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?$/.test(version)) {
+          if (!/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(version)) {
             throw new Error('Invalid semver version: ' + inputVersion + '. Use v0.0.3 or 0.0.3.');
           }
           if (!pkg.name?.startsWith('@') || !pkg.name.includes('/')) {
@@ -67,7 +65,7 @@ jobs:
           }
 
           pkg.version = version;
-          fs.writeFileSync('package.json', JSON.stringify(pkg, null, 2) + '\\n');
+          fs.writeFileSync('package.json', JSON.stringify(pkg, null, 2) + '\n');
 
           console.log('Package:', pkg.name);
           console.log('Release version:', version);
@@ -90,14 +88,14 @@ jobs:
 
       - name: Test npm publish without uploading
         if: inputs.mode == 'test'
-        run: npm publish "${{ steps.pack.outputs.tarball }}" --access public --dry-run --ignore-scripts
+        run: npm publish "\${{ steps.pack.outputs.tarball }}" --access public --dry-run --ignore-scripts
 
       - name: Upload package artifact
         uses: actions/upload-artifact@v4
         with:
-          name: npm-package-${{ inputs.version }}
+          name: npm-package-\${{ inputs.version }}
           path: |
-            ${{ steps.pack.outputs.tarball }}
+            \${{ steps.pack.outputs.tarball }}
             pack-result.json
           if-no-files-found: error
           retention-days: 30
@@ -105,7 +103,7 @@ jobs:
       - name: Verify npm token is configured
         if: inputs.mode == 'publish'
         env:
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NPM_TOKEN: \${{ secrets.NPM_TOKEN }}
         run: |
           if [ -z "$NPM_TOKEN" ]; then
             echo "::error::GitHub Actions secret NPM_TOKEN belum diatur."
@@ -114,6 +112,6 @@ jobs:
 
       - name: Publish to npm
         if: inputs.mode == 'publish'
-        run: npm publish "${{ steps.pack.outputs.tarball }}" --access public --ignore-scripts
+        run: npm publish "\${{ steps.pack.outputs.tarball }}" --access public --ignore-scripts
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NODE_AUTH_TOKEN: \${{ secrets.NPM_TOKEN }}
