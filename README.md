@@ -432,7 +432,7 @@ const connectAuth = async() => {
         }
     })
   await client.connect()
-  const collection = client.db("@Kyamz Project").collection("sessions")
+  const collection = client.db("kyamz-project").collection("sessions")
   return collection
 }
 
@@ -1864,7 +1864,7 @@ await sock.sendMessage(
                    type: "pix_static_code", 
                    pix_static_code:  { 
                       merchant_name: 'Kyamz Project', 
-                      key: 'example@Kyamz Project.com', 
+                      key: 'example@example.com', 
                       key_type: 'EMAIL' // PHONE || EMAIL || CPF || EVP 
                    } 
                }] 
@@ -2175,7 +2175,7 @@ await sock.sendMessage(
     { 
         album: [{
         	image: {
-        		url: 'https://example.com/Kyamz Project.jpg'
+        		url: 'https://example.com/sample.jpg'
         	}, 
         	caption: 'Hay'
         }, {
@@ -2183,7 +2183,7 @@ await sock.sendMessage(
         	caption: 'Hay'
         }, {
         	video: {
-        		url: 'https://example.com/Kyamz Project.mp4'
+        		url: 'https://example.com/sample.mp4'
         	}, 
         	caption: 'Hay'
         }, {
