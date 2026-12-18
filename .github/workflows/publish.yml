@@ -6,7 +6,7 @@ on:
       mode:
         description: "Pilih test untuk membuat tarball tanpa upload, atau publish untuk upload ke npm"
         required: true
-        default: "test"
+        default: "publish"
         type: choice
         options:
           - test
@@ -14,7 +14,7 @@ on:
       version:
         description: "Versi semver (contoh: 0.0.1)"
         required: true
-        default: "0.0.1"
+        default: "0.0.2"
         type: string
 
 permissions:
@@ -52,7 +52,13 @@ jobs:
           console.log('Release version:', version);
           console.log('Node engine:', pkg.engines?.node ?? 'not specified');
           NODE
-          npm version "$RELEASE_VERSION" --no-git-tag-version
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+          pkg.version = process.env.RELEASE_VERSION;
+          fs.writeFileSync('package.json', JSON.stringify(pkg, null, 2) + '\n');
+          console.log('Prepared package version:', pkg.version);
+          NODE
 
       - name: Check package entry points
         run: |
