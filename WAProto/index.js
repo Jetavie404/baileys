@@ -41614,6 +41614,7 @@ export const proto = $root.proto = (() => {
         Message.prototype.encCommentMessage = null;
         Message.prototype.bcallMessage = null;
         Message.prototype.lottieStickerMessage = null;
+        Message.prototype.audioStickerMessage = null;
         Message.prototype.eventMessage = null;
         Message.prototype.encEventResponseMessage = null;
         Message.prototype.commentMessage = null;
@@ -42024,6 +42025,12 @@ export const proto = $root.proto = (() => {
         });
 
         // Virtual OneOf for proto3 optional field
+        Object.defineProperty(Message.prototype, "_audioStickerMessage", {
+            get: $util.oneOfGetter($oneOfFields = ["audioStickerMessage"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
         Object.defineProperty(Message.prototype, "_eventMessage", {
             get: $util.oneOfGetter($oneOfFields = ["eventMessage"]),
             set: $util.oneOfSetter($oneOfFields)
@@ -42430,6 +42437,8 @@ export const proto = $root.proto = (() => {
                 $root.proto.Message.PollResultSnapshotMessage.encode(m.pollResultSnapshotMessageV3, w.uint32(914).fork(), q + 1).ldelim();
             if (m.musicMessage != null && Object.hasOwnProperty.call(m, "musicMessage"))
                 $root.proto.Message.MusicMessage.encode(m.musicMessage, w.uint32(1034).fork(), q + 1).ldelim();
+            if (m.audioStickerMessage != null && Object.hasOwnProperty.call(m, "audioStickerMessage"))
+                $root.proto.Message.FutureProofMessage.encode(m.audioStickerMessage, w.uint32(1074).fork(), q + 1).ldelim();
             return w;
         };
 
@@ -42702,6 +42711,10 @@ export const proto = $root.proto = (() => {
                     }
                 case 74: {
                         m.lottieStickerMessage = $root.proto.Message.FutureProofMessage.decode(r, r.uint32(), undefined, n + 1);
+                        break;
+                    }
+                case 134: {
+                        m.audioStickerMessage = $root.proto.Message.FutureProofMessage.decode(r, r.uint32(), undefined, n + 1);
                         break;
                     }
                 case 75: {
@@ -43170,6 +43183,11 @@ export const proto = $root.proto = (() => {
                 if (!$util.isObject(d.lottieStickerMessage))
                     throw TypeError(".proto.Message.lottieStickerMessage: object expected");
                 m.lottieStickerMessage = $root.proto.Message.FutureProofMessage.fromObject(d.lottieStickerMessage, n + 1);
+            }
+            if (d.audioStickerMessage != null) {
+                if (!$util.isObject(d.audioStickerMessage))
+                    throw TypeError(".proto.Message.audioStickerMessage: object expected");
+                m.audioStickerMessage = $root.proto.Message.FutureProofMessage.fromObject(d.audioStickerMessage, n + 1);
             }
             if (d.eventMessage != null) {
                 if (!$util.isObject(d.eventMessage))
@@ -43831,6 +43849,11 @@ export const proto = $root.proto = (() => {
                 d.musicMessage = $root.proto.Message.MusicMessage.toObject(m.musicMessage, o, q + 1);
                 if (o.oneofs)
                     d._musicMessage = "musicMessage";
+            }
+            if (m.audioStickerMessage != null && Object.hasOwnProperty.call(m, "audioStickerMessage")) {
+                d.audioStickerMessage = $root.proto.Message.FutureProofMessage.toObject(m.audioStickerMessage, o, q + 1);
+                if (o.oneofs)
+                    d._audioStickerMessage = "audioStickerMessage";
             }
             return d;
         };
@@ -73859,6 +73882,8 @@ export const proto = $root.proto = (() => {
             StickerMessage.prototype.isLottie = null;
             StickerMessage.prototype.accessibilityLabel = null;
             StickerMessage.prototype.mediaKeyDomain = null;
+            StickerMessage.prototype.emojis = null;
+            StickerMessage.prototype.audioMessage = null;
 
             let $oneOfFields;
 
@@ -73988,6 +74013,18 @@ export const proto = $root.proto = (() => {
                 set: $util.oneOfSetter($oneOfFields)
             });
 
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(StickerMessage.prototype, "_emojis", {
+                get: $util.oneOfGetter($oneOfFields = ["emojis"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(StickerMessage.prototype, "_audioMessage", {
+                get: $util.oneOfGetter($oneOfFields = ["audioMessage"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
             StickerMessage.create = function create(properties) {
                 return new StickerMessage(properties);
             };
@@ -74041,6 +74078,10 @@ export const proto = $root.proto = (() => {
                     w.uint32(178).string(m.accessibilityLabel);
                 if (m.mediaKeyDomain != null && Object.hasOwnProperty.call(m, "mediaKeyDomain"))
                     w.uint32(184).int32(m.mediaKeyDomain);
+                if (m.emojis != null && Object.hasOwnProperty.call(m, "emojis"))
+                    w.uint32(202).string(m.emojis);
+                if (m.audioMessage != null && Object.hasOwnProperty.call(m, "audioMessage"))
+                    $root.proto.Message.AudioMessage.encode(m.audioMessage, w.uint32(210).fork(), q + 1).ldelim();
                 return w;
             };
 
@@ -74149,6 +74190,14 @@ export const proto = $root.proto = (() => {
                         }
                     case 23: {
                             m.mediaKeyDomain = r.int32();
+                            break;
+                        }
+                    case 25: {
+                            m.emojis = r.string();
+                            break;
+                        }
+                    case 26: {
+                            m.audioMessage = $root.proto.Message.AudioMessage.decode(r, r.uint32(), undefined, n + 1);
                             break;
                         }
                     default:
@@ -74300,6 +74349,14 @@ export const proto = $root.proto = (() => {
                     m.mediaKeyDomain = 4;
                     break;
                 }
+                if (d.emojis != null) {
+                    m.emojis = String(d.emojis);
+                }
+                if (d.audioMessage != null) {
+                    if (!$util.isObject(d.audioMessage))
+                        throw TypeError(".proto.Message.StickerMessage.audioMessage: object expected");
+                    m.audioMessage = $root.proto.Message.AudioMessage.fromObject(d.audioMessage, n + 1);
+                }
                 return m;
             };
 
@@ -74430,6 +74487,16 @@ export const proto = $root.proto = (() => {
                     d.mediaKeyDomain = o.enums === String ? $root.proto.Message.MediaKeyDomain[m.mediaKeyDomain] === undefined ? m.mediaKeyDomain : $root.proto.Message.MediaKeyDomain[m.mediaKeyDomain] : m.mediaKeyDomain;
                     if (o.oneofs)
                         d._mediaKeyDomain = "mediaKeyDomain";
+                }
+                if (m.emojis != null && Object.hasOwnProperty.call(m, "emojis")) {
+                    d.emojis = m.emojis;
+                    if (o.oneofs)
+                        d._emojis = "emojis";
+                }
+                if (m.audioMessage != null && Object.hasOwnProperty.call(m, "audioMessage")) {
+                    d.audioMessage = $root.proto.Message.AudioMessage.toObject(m.audioMessage, o, q + 1);
+                    if (o.oneofs)
+                        d._audioMessage = "audioMessage";
                 }
                 return d;
             };
