@@ -175,6 +175,12 @@ export type AnyRegularMessageContent = (({
 } & Mentionable & Contextable & Editable) | AnyMediaMessageContent | {
     event: EventMessageOptions;
 } | ({
+    audioSticker: {
+        sticker: WAMediaUpload;
+        audio: WAMediaUpload;
+        emoji?: string;
+    };
+} & Contextable & Mentionable) | ({
     poll: PollMessageOptions;
 } & Mentionable & Contextable & Editable) | ({
     album: AlbumMessageOptions;
