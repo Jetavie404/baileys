@@ -12,9 +12,9 @@ on:
           - test
           - publish
       version:
-        description: "Versi semver (contoh: 0.0.4)"
+        description: "Versi semver (contoh: v0.0.3 atau 0.0.3)"
         required: true
-        default: "0.0.4"
+        default: "0.0.3"
         type: string
 
 permissions:
@@ -34,10 +34,8 @@ jobs:
           registry-url: https://registry.npmjs.org
           package-manager-cache: false
 
-      # The repository already contains its distributable build in lib/.
-      # Do not install dependencies, regenerate protobuf, or run tsc here:
-      # the current source tree is intentionally mid-refactor and those steps
-      # are not required to package the committed runtime files.
+      # Package the already committed runtime build. Do not run prepack,
+      # protobuf generation, dependency installation, or TypeScript build.
       - name: Validate committed package files and version
         env:
           RELEASE_VERSION: ${{ inputs.version }}
@@ -46,10 +44,11 @@ jobs:
           import fs from 'node:fs';
 
           const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
-          const version = process.env.RELEASE_VERSION || '';
+          const inputVersion = (process.env.RELEASE_VERSION || '').trim();
+          const version = inputVersion.replace(/^v/i, '');
 
           if (!/^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?$/.test(version)) {
-            throw new Error('Invalid semver version: ' + version);
+            throw new Error('Invalid semver version: ' + inputVersion + '. Use v0.0.3 or 0.0.3.');
           }
           if (!pkg.name?.startsWith('@') || !pkg.name.includes('/')) {
             throw new Error('Expected a scoped npm package name.');
@@ -80,8 +79,6 @@ jobs:
           node --check lib/index.js
           node --check WAProto/index.js
 
-      # --ignore-scripts is important: package.json has a prepack script that
-      # would rerun protobuf generation and TypeScript compilation.
       - name: Create npm tarball from committed build
         id: pack
         run: |
@@ -94,8 +91,6 @@ jobs:
       - name: Test npm publish without uploading
         if: inputs.mode == 'test'
         run: npm publish "${{ steps.pack.outputs.tarball }}" --access public --dry-run --ignore-scripts
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       - name: Upload package artifact
         uses: actions/upload-artifact@v4
