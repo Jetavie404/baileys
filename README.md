@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Jetavie404/why/main/Media/banner.png" alt="@keirabail/why" width="760" />
+  <img src="Media/banner.png" alt="@Kyamz Project/why" width="760" />
 </p>
 
-<h1 align="center">@keirabail/why</h1>
+<h1 align="center">@Kyamz Project/why</h1>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/@keirabail/why"><img src="https://img.shields.io/npm/v/@keirabail/why?color=e11d48&label=npm" alt="npm version" /></a>
+  <a href="https://www.npmjs.com/package/@Kyamz Project/why"><img src="https://img.shields.io/npm/v/@Kyamz Project/why?color=e11d48&label=npm" alt="npm version" /></a>
   <img src="https://img.shields.io/badge/node-%3E%3D20-16a34a" alt="Node.js >= 20" />
   <img src="https://img.shields.io/badge/module-ESM-f59e0b" alt="ESM" />
   <img src="https://img.shields.io/badge/license-MIT-3b82f6" alt="License MIT" />
@@ -14,7 +14,7 @@
 
 ## Overview
 
-**@keirabail/why** is a WhatsApp Web multi-device WebSocket library and a customized Baileys fork maintained by **Kyamzz / Jetavie404**. It lets Node.js applications connect a WhatsApp account, receive events, manage chats and groups, and send text, media, and interactive message payloads.
+**@Kyamz Project/why** is a WhatsApp Web multi-device WebSocket library and a customized Baileys fork maintained by **Kyamz Project**. It lets Node.js applications connect a WhatsApp account, receive events, manage chats and groups, and send text, media, and interactive message payloads.
 
 ### Feature overview
 
@@ -39,13 +39,13 @@ The sections below contain usage examples and configuration details for these ca
 Requires **Node.js 20 or newer**.
 
 ```bash
-npm install @keirabail/why
+npm install @Kyamz Project/why
 ```
 
 Import the socket factory and helpers from the package:
 
 ```ts
-import makeWASocket, { useMultiFileAuthState } from '@keirabail/why'
+import makeWASocket, { useMultiFileAuthState } from '@Kyamz Project/why'
 ```
 
 > Keep authentication credentials private. Never commit session files, API keys, or other secrets to a public repository.
@@ -231,7 +231,7 @@ WhatsApp provides a multi-device API that allows Baileys to be authenticated as 
 > You can customize browser name if you connect with **QR-CODE**, with `Browser` constant, we have some browsers config, **see [here](https://KeiraBail.whiskeysockets.io/types/BrowsersMap.html)**
 
 ```ts
-import makeWASocket from '@keirabail/why'
+import makeWASocket from '@Kyamz Project/why'
 
 const sock = makeWASocket({
     // can provide additional config here
@@ -251,7 +251,7 @@ If the connection is successful, you will see a QR code printed on your terminal
 The phone number can't have `+` or `()` or `-`, only numbers, you must provide country code
 
 ```ts
-import makeWASocket from '@keirabail/why'
+import makeWASocket from '@Kyamz Project/why'
 
 const sock = makeWASocket({
     // can provide additional config here
@@ -324,7 +324,7 @@ You obviously don't want to keep scanning the QR code every time you want to con
 
 So, you can load the credentials to log back in:
 ```ts
-import makeWASocket, { useMultiFileAuthState } from '@keirabail/why'
+import makeWASocket, { useMultiFileAuthState } from '@Kyamz Project/why'
 
 const { state, saveCreds } = await useMultiFileAuthState('auth_info_KeiraBail')
 
@@ -367,7 +367,7 @@ sock.ev.on('messages.upsert', ({ messages }) => {
 > For reliable serialization of the authentication state, especially when storing as JSON, always use the BufferJSON utility.
 
 ```ts
-import makeWASocket, { DisconnectReason, useMultiFileAuthState } from '@keirabail/why'
+import makeWASocket, { DisconnectReason, useMultiFileAuthState } from '@Kyamz Project/why'
 import { Boom } from '@hapi/boom'
 
 async function connectToWhatsApp () {
@@ -408,7 +408,7 @@ connectToWhatsApp()
 
 ### For example if you use useSingleFileAuthState and useMongoFileAuthState
 ```ts
-import makeWASocket, { useSingleFileAuthState, useMongoFileAuthState } from '@keirabail/why'
+import makeWASocket, { useSingleFileAuthState, useMongoFileAuthState } from '@Kyamz Project/why'
 
 // Single Auth
 const { state, saveState } = await useSingleFileAuthState('./auth_info_KeiraBail.json') 
@@ -432,7 +432,7 @@ const connectAuth = async() => {
         }
     })
   await client.connect()
-  const collection = client.db("@jetavie404").collection("sessions")
+  const collection = client.db("@Kyamz Project").collection("sessions")
   return collection
 }
 
@@ -489,7 +489,7 @@ sock.ev.on('messages.update', event => {
 It can be used as follows:
 
 ```ts
-import makeWASocket, { makeInMemoryStore } from '@keirabail/why'
+import makeWASocket, { makeInMemoryStore } from '@Kyamz Project/why'
 // the store maintains the data of the WA connection in memory
 // can be written out to a file & read from it
 const store = makeInMemoryStore({ })
@@ -553,13 +553,13 @@ const resized = await sock.resize(buffer, 320, 320)
 > **Base URL:** `https://api.apocalypse.web.id`
 > **Docs:** `https://api.apocalypse.web.id/docs`
 
-`apocalypse` adalah global HTTP client yang otomatis tersedia setelah `require('@keirabail/why')`. Tidak perlu import apapun lagi.
+`apocalypse` adalah global HTTP client yang otomatis tersedia setelah `require('@Kyamz Project/why')`. Tidak perlu import apapun lagi.
 
 ### Cara Pakai Tanpa API Key
 
 ```js
 // Cukup require KeiraBail seperti biasa, apocalypse langsung ada
-const { makeWASocket, useMultiFileAuthState } = require('@keirabail/why')
+const { makeWASocket, useMultiFileAuthState } = require('@Kyamz Project/why')
 
 // Di handler / file manapun — langsung pakai:
 const res = await apocalypse.get('/search/spotify?q=swim')
@@ -577,7 +577,7 @@ const res = await apocalypse.post('/ai/chatgpt', { text: 'halo' })
 
 ### Cara Pakai Dengan API Key
 
-`createApocalypse` tersedia **global** tanpa import, otomatis setelah `require('@keirabail/why')`.
+`createApocalypse` tersedia **global** tanpa import, otomatis setelah `require('@Kyamz Project/why')`.
 
 **Cara 1 — API key langsung di kode:**
 ```js
@@ -617,7 +617,7 @@ const api = createApocalypse({
 ```
 
 > [!NOTE]
-> `createApocalypse` dan `apocalypse` keduanya tersedia global — tidak perlu tulis `import` atau `require` apapun selain `require('@keirabail/why')` yang sudah ada di bot.js.
+> `createApocalypse` dan `apocalypse` keduanya tersedia global — tidak perlu tulis `import` atau `require` apapun selain `require('@Kyamz Project/why')` yang sudah ada di bot.js.
 
 ### Contoh Penggunaan Apocalypse
 
@@ -742,7 +742,7 @@ await apocalypse.get('/premium/endpoint', { q: 'test' })
 Gunakan helper `makeNewsletterUtils(conn)` yang menggabungkan semua fungsi kirim ke channel:
 
 ```js
-const { makeNewsletterUtils } = require('@keirabail/why')
+const { makeNewsletterUtils } = require('@Kyamz Project/why')
 const nl = makeNewsletterUtils(conn)
 
 const JID = '120363xxxxxxxxx@newsletter'
@@ -781,7 +781,7 @@ await conn.sendMessage(JID, { video: { url: 'https://...' }, ptv: true })
 ### Button di Channel
 
 > [!IMPORTANT]
-> Fitur ini **hanya ada di jetavie404-KeiraBail 1.1.5-apoc**. Fork lain tidak support button di newsletter.
+> Fitur ini **hanya ada di Kyamz Project-KeiraBail 1.1.5-apoc**. Fork lain tidak support button di newsletter.
 
 ```js
 const nl = makeNewsletterUtils(conn)
@@ -891,7 +891,7 @@ await conn.sendMessage(JID, { delete: { remoteJid: JID, fromMe: true, id: messag
 Berguna untuk mengubah `@lid` format (format baru WA) menjadi JID `@s.whatsapp.net` yang bisa dipakai mengirim pesan.
 
 ```js
-const { resolveJid, resolveJids } = require('@keirabail/why')
+const { resolveJid, resolveJids } = require('@Kyamz Project/why')
 
 // Resolve dari sender pesan (otomatis ambil dari m.sender / m.quoted / m.mentionedJid)
 const jid = await resolveJid(conn, m)
@@ -924,7 +924,7 @@ let handler = async (m, { conn }) => {
 
 ## 🌐 Mini App HTML & Rich Message
 
-Jetavie404 Baileys mendukung pengiriman **Rich Message** dan pesan interaktif untuk membuat pengalaman chat lebih informatif dan menarik. Dukungan ini menggunakan struktur pesan WhatsApp yang tersedia di library; bukan berarti HTML bebas dapat dijalankan langsung di dalam chat WhatsApp.
+Kyamz Project Baileys mendukung pengiriman **Rich Message** dan pesan interaktif untuk membuat pengalaman chat lebih informatif dan menarik. Dukungan ini menggunakan struktur pesan WhatsApp yang tersedia di library; bukan berarti HTML bebas dapat dijalankan langsung di dalam chat WhatsApp.
 
 ### Mini App HTML
 
@@ -955,7 +955,7 @@ Contoh pesan interaktif sederhana:
 ```ts
 await sock.sendMessage(jid, {
     text: 'Pilih salah satu menu:',
-    footer: 'Powered by Jetavie404',
+    footer: 'Powered by Kyamz Project',
     buttons: [
         {
             buttonId: 'open_menu',
@@ -1309,7 +1309,7 @@ await sock.sendMessage(
     {
         stickerPack: {
             name: 'Hiii', 
-            publisher: 'By jetavie404', 
+            publisher: 'By Kyamz Project', 
             description: 'Hello', 
             cover: Buffer, // Image buffer
             stickers: [{
@@ -1702,7 +1702,7 @@ await sock.sendMessage(
                     flow_message_version: '3', 
                     flow_token: '1:1307913409923914:293680f87029f5a13d1ec5e35e718af3',
                     flow_id: '1307913409923914',
-                    flow_cta: 'jetavie404 >', 
+                    flow_cta: 'Kyamz Project >', 
                     flow_action: 'navigate', 
                     flow_action_payload: {
                     	screen: 'QUESTION_ONE',
@@ -1863,8 +1863,8 @@ await sock.sendMessage(
                 payment_settings: [{ 
                    type: "pix_static_code", 
                    pix_static_code:  { 
-                      merchant_name: 'jetavie404', 
-                      key: 'example@jetavie404.com', 
+                      merchant_name: 'Kyamz Project', 
+                      key: 'example@Kyamz Project.com', 
                       key_type: 'EMAIL' // PHONE || EMAIL || CPF || EVP 
                    } 
                }] 
@@ -1907,7 +1907,7 @@ await sock.sendMessage(
                     order_type: 'PAYMENT_REQUEST', 
                     items: [{
                         retailer_id: 'your_retailer_id', 
-                        name: 'jetavie404', 
+                        name: 'Kyamz Project', 
                         amount: {
                             value: '999999999', 
                             offset: '100'
@@ -1915,7 +1915,7 @@ await sock.sendMessage(
                         quantity: '1', 
                     }]
                 }, 
-                additional_note: 'jetavie404', 
+                additional_note: 'Kyamz Project', 
                 native_payment_methods: [], 
                 share_payment_status: false
             }) 
@@ -2175,7 +2175,7 @@ await sock.sendMessage(
     { 
         album: [{
         	image: {
-        		url: 'https://example.com/jetavie404.jpg'
+        		url: 'https://example.com/Kyamz Project.jpg'
         	}, 
         	caption: 'Hay'
         }, {
@@ -2183,7 +2183,7 @@ await sock.sendMessage(
         	caption: 'Hay'
         }, {
         	video: {
-        		url: 'https://example.com/jetavie404.mp4'
+        		url: 'https://example.com/Kyamz Project.mp4'
         	}, 
         	caption: 'Hay'
         }, {
@@ -2256,7 +2256,7 @@ await sock.sendMessage(jid, {
 If you want to save the media you received
 ```ts
 import { createWriteStream } from 'fs'
-import { downloadMediaMessage, getContentType } from '@keirabail/why'
+import { downloadMediaMessage, getContentType } from '@Kyamz Project/why'
 
 sock.ev.on('messages.upsert', async ({ [m] }) => {
     if (!m.message) return // if there is no text or media message
