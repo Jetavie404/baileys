@@ -1,7 +1,7 @@
 {
   "name": "@jetavie404/why",
   "type": "module",
-  "version": "0.0.1",
+  "version": "0.0.3",
   "description": "KeiraBail - a WebSockets library for interacting with WhatsApp Web",
   "keywords": [
     "whatsapp",
@@ -26,7 +26,7 @@
     "gen:protobuf": "sh WAProto/GenerateStatics.sh",
     "format": "prettier --write \"src/**/*.{ts,js,json,md}\"",
     "lint": "tsc && eslint src --ext .js,.ts",
-    "prepack": "true",
+    "prepack": "npm run gen:protobuf && npm run build",
     "prepare": "true",
     "preinstall": "node ./engine-requirements.js"
   },
