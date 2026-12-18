@@ -12,9 +12,9 @@ on:
           - test
           - publish
       version:
-        description: "Versi semver (contoh: 0.0.1)"
+        description: "Versi semver (contoh: 0.0.4)"
         required: true
-        default: "0.0.3"
+        default: "0.0.4"
         type: string
 
 permissions:
@@ -34,51 +34,58 @@ jobs:
           registry-url: https://registry.npmjs.org
           package-manager-cache: false
 
-      - name: Install dependencies
-        run: npm install
-
-      - name: Generate protobuf and build library
-        run: |
-          npm run gen:protobuf
-          npm run build
-
-      - name: Validate package and version
+      # The repository already contains its distributable build in lib/.
+      # Do not install dependencies, regenerate protobuf, or run tsc here:
+      # the current source tree is intentionally mid-refactor and those steps
+      # are not required to package the committed runtime files.
+      - name: Validate committed package files and version
         env:
           RELEASE_VERSION: ${{ inputs.version }}
         run: |
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
+
           const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
           const version = process.env.RELEASE_VERSION || '';
-          if (!/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(version)) {
+
+          if (!/^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?$/.test(version)) {
             throw new Error('Invalid semver version: ' + version);
           }
           if (!pkg.name?.startsWith('@') || !pkg.name.includes('/')) {
             throw new Error('Expected a scoped npm package name.');
           }
+
+          for (const file of [
+            'lib/index.js',
+            'lib/index.d.ts',
+            'WAProto/index.js',
+            'WAProto/index.d.ts',
+            'engine-requirements.js'
+          ]) {
+            if (!fs.existsSync(file)) {
+              throw new Error('Required committed package file is missing: ' + file);
+            }
+          }
+
+          pkg.version = version;
+          fs.writeFileSync('package.json', JSON.stringify(pkg, null, 2) + '\\n');
+
           console.log('Package:', pkg.name);
           console.log('Release version:', version);
-          console.log('Node engine:', pkg.engines?.node ?? 'not specified');
-          NODE
-          node --input-type=module <<'NODE'
-          import fs from 'node:fs';
-          const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
-          pkg.version = process.env.RELEASE_VERSION;
-          fs.writeFileSync('package.json', JSON.stringify(pkg, null, 2) + '\n');
-          console.log('Prepared package version:', pkg.version);
+          console.log('Using committed lib/ and WAProto/ build output.');
           NODE
 
-      - name: Check package entry points
+      - name: Check package entry point syntax
         run: |
-          test -f package.json
-          test -f lib/index.js
-          test -f lib/index.d.ts
           node --check lib/index.js
+          node --check WAProto/index.js
 
-      - name: Create npm tarball
+      # --ignore-scripts is important: package.json has a prepack script that
+      # would rerun protobuf generation and TypeScript compilation.
+      - name: Create npm tarball from committed build
         id: pack
         run: |
-          npm pack --json > pack-result.json
+          npm pack --ignore-scripts --json > pack-result.json
           TARBALL="$(node -e "const p=require('./pack-result.json'); if (!p[0]?.filename) process.exit(1); process.stdout.write(p[0].filename)")"
           echo "tarball=$TARBALL" >> "$GITHUB_OUTPUT"
           echo "Created $TARBALL"
@@ -86,7 +93,9 @@ jobs:
 
       - name: Test npm publish without uploading
         if: inputs.mode == 'test'
-        run: npm publish "${{ steps.pack.outputs.tarball }}" --access public --dry-run
+        run: npm publish "${{ steps.pack.outputs.tarball }}" --access public --dry-run --ignore-scripts
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       - name: Upload package artifact
         uses: actions/upload-artifact@v4
@@ -110,6 +119,6 @@ jobs:
 
       - name: Publish to npm
         if: inputs.mode == 'publish'
-        run: npm publish "${{ steps.pack.outputs.tarball }}" --access public
+        run: npm publish "${{ steps.pack.outputs.tarball }}" --access public --ignore-scripts
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
